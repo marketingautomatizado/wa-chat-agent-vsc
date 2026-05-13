@@ -1,0 +1,93 @@
+export const CSS = `
+:root { --wac-primary: #0057FF; }
+
+#wac-root * { box-sizing: border-box; font-family: inherit; }
+
+#wac-bubble {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--wac-primary); color: #fff;
+  border: none; cursor: pointer; font-size: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.15s;
+}
+#wac-bubble:hover { transform: scale(1.08); }
+
+#wac-panel {
+  position: fixed; bottom: 92px; right: 24px; z-index: 9998;
+  width: 360px; max-height: 520px;
+  background: #fff; border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.16);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+#wac-panel.wac-hidden { display: none; }
+
+#wac-header {
+  background: var(--wac-primary); color: #fff;
+  padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+}
+#wac-header h3 { margin: 0; font-size: 15px; font-weight: 600; }
+#wac-lang-toggle {
+  background: rgba(255,255,255,0.2); border: none; color: #fff;
+  padding: 4px 10px; border-radius: 12px; cursor: pointer; font-size: 12px;
+}
+#wac-lang-toggle:hover { background: rgba(255,255,255,0.3); }
+
+#wac-messages {
+  flex: 1; overflow-y: auto; padding: 16px; display: flex;
+  flex-direction: column; gap: 10px;
+}
+
+.wac-msg {
+  max-width: 82%; padding: 10px 14px; border-radius: 16px;
+  font-size: 14px; line-height: 1.45; word-break: break-word;
+}
+.wac-msg-bot { background: #f0f0f0; color: #111; align-self: flex-start; border-bottom-left-radius: 4px; }
+.wac-msg-user { background: var(--wac-primary); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+
+.wac-typing { display: flex; gap: 4px; align-items: center; padding: 10px 14px; }
+.wac-typing span {
+  width: 7px; height: 7px; border-radius: 50%; background: #aaa;
+  animation: wac-bounce 1.2s infinite;
+}
+.wac-typing span:nth-child(2) { animation-delay: 0.2s; }
+.wac-typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes wac-bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+
+.wac-calendly-card {
+  background: #f0f6ff; border: 1px solid #c8d9f5; border-radius: 12px;
+  padding: 14px; margin: 4px 0;
+}
+.wac-calendly-card p { margin: 0 0 10px; font-size: 13px; color: #444; }
+.wac-calendly-card a {
+  display: inline-block; background: var(--wac-primary); color: #fff;
+  padding: 8px 18px; border-radius: 8px; text-decoration: none;
+  font-size: 13px; font-weight: 600;
+}
+.wac-calendly-card a:hover { opacity: 0.9; }
+
+#wac-footer { padding: 10px; border-top: 1px solid #eee; display: flex; gap: 8px; }
+#wac-input {
+  flex: 1; border: 1px solid #ddd; border-radius: 20px;
+  padding: 9px 14px; font-size: 14px; outline: none;
+}
+#wac-input:focus { border-color: var(--wac-primary); }
+#wac-send {
+  background: var(--wac-primary); color: #fff; border: none;
+  border-radius: 50%; width: 38px; height: 38px; cursor: pointer;
+  font-size: 16px; display: flex; align-items: center; justify-content: center;
+}
+#wac-send:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.wac-error-banner {
+  background: #fff3cd; color: #856404; font-size: 12px;
+  padding: 6px 12px; text-align: center;
+}
+
+@media (max-width: 400px) {
+  #wac-panel { right: 0; bottom: 0; width: 100vw; max-height: 70vh; border-radius: 16px 16px 0 0; }
+  #wac-bubble { bottom: 16px; right: 16px; }
+}
+`

@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "npm run build:widget && next build",
-    "build:widget": "esbuild src/widget/index.ts --bundle --minify --outfile=public/widget.js",
+    "build:widget": "esbuild src/widget/index.ts --bundle --minify --platform=browser --outfile=public/widget.js",
     "start": "next start",
     "test": "jest",
     "test:watch": "jest --watch"
