@@ -7,7 +7,7 @@ import { getStep, isComplete, REPROMPTS, STEPS } from '@/lib/state-machine'
 function buildCalendlyUrl(fields: Session['fields']): string {
   const base = process.env.CALENDLY_URL ?? ''
   const name = encodeURIComponent(`${fields.first_name ?? ''} ${fields.last_name ?? ''}`.trim())
-  const email = fields.email ?? ''
+  const email = encodeURIComponent(fields.email ?? '')
   return `${base}?name=${name}&email=${email}`
 }
 
@@ -145,7 +145,7 @@ export async function POST(req: NextRequest) {
 
   await upsertSession(session)
 
-  if (isComplete(session.step)) {
+  if (isComplete(session.step) && session.notify_status === 'pending') {
     const sessionId = session_id
     after(async () => {
       await notifyLead(sessionId).catch(() => {})

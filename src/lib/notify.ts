@@ -53,6 +53,10 @@ async function appendToSheet(fields: {
   })
 }
 
+function esc(str: string): string {
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+}
+
 async function sendEmail(fields: {
   first_name?: string
   last_name?: string
@@ -84,10 +88,10 @@ async function sendEmail(fields: {
     html: `
       <h2>New lead from workflowautomation.ca</h2>
       <table>
-        <tr><td><strong>Name</strong></td><td>${name}</td></tr>
-        <tr><td><strong>Email</strong></td><td>${fields.email ?? '—'}</td></tr>
-        <tr><td><strong>Phone</strong></td><td>${fields.phone ?? '—'}</td></tr>
-        <tr><td><strong>Reason</strong></td><td>${fields.reason ?? '—'}</td></tr>
+        <tr><td><strong>Name</strong></td><td>${esc(name)}</td></tr>
+        <tr><td><strong>Email</strong></td><td>${esc(fields.email ?? '—')}</td></tr>
+        <tr><td><strong>Phone</strong></td><td>${esc(fields.phone ?? '—')}</td></tr>
+        <tr><td><strong>Reason</strong></td><td>${esc(fields.reason ?? '—')}</td></tr>
       </table>
     `,
   })

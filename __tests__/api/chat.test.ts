@@ -122,7 +122,7 @@ describe('POST /api/chat', () => {
     const body = await res.json()
     expect(body.complete).toBe(true)
     expect(body.calendly_url).toContain('calendly.com')
-    expect(body.calendly_url).toContain('marie@t.com')
+    expect(body.calendly_url).toContain('marie%40t.com')
     expect(mockNotifyLead).toHaveBeenCalledWith('abc')
   })
 
