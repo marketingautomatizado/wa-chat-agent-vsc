@@ -22,11 +22,16 @@ const supabase = createClient(
 )
 
 export async function loadSession(sessionId: string): Promise<Session | null> {
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('sessions')
     .select('*')
     .eq('session_id', sessionId)
     .single()
+  if (error) {
+    // PGRST116 = row not found — normal for new sessions
+    if (error.code === 'PGRST116') return null
+    throw error
+  }
   return data ?? null
 }
 

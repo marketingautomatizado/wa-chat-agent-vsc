@@ -26,6 +26,7 @@ function resolveCurrentStep(session: Session): number {
 }
 
 export async function POST(req: NextRequest) {
+  try {
   const body = await req.json()
   const { session_id, message, lang, action, history } = body as {
     session_id: string
@@ -47,7 +48,10 @@ export async function POST(req: NextRequest) {
   }
 
   // Language switch
-  if (action === 'set_lang' && (lang === 'en' || lang === 'fr')) {
+  if (action === 'set_lang') {
+    if (lang !== 'en' && lang !== 'fr') {
+      return NextResponse.json({ error: 'invalid lang' }, { status: 400 })
+    }
     session.lang = lang
     await upsertSession(session)
     const step = getStep(session.step)
@@ -163,4 +167,8 @@ export async function POST(req: NextRequest) {
     lang: session.lang,
     complete: false,
   })
+  } catch (err) {
+    console.error('[api/chat] error:', err)
+    return NextResponse.json({ error: 'internal_error' }, { status: 500 })
+  }
 }

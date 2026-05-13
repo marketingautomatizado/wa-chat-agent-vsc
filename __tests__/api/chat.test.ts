@@ -4,7 +4,8 @@ import { NextRequest } from 'next/server'
 
 jest.mock('next/server', () => ({
   ...jest.requireActual('next/server'),
-  after: (fn: () => void) => { /* no-op in tests */ },
+  NextResponse: jest.requireActual('next/server').NextResponse,
+  after: (fn: () => void | Promise<void>) => { fn() },  // invoke synchronously
 }))
 
 jest.mock('@/lib/supabase', () => ({
@@ -23,11 +24,13 @@ jest.mock('@/lib/notify', () => ({
 
 import { loadSession, upsertSession } from '@/lib/supabase'
 import { extractField, generateQaReply } from '@/lib/gpt'
+import { notifyLead } from '@/lib/notify'
 
 const mockLoadSession = loadSession as jest.Mock
 const mockUpsertSession = upsertSession as jest.Mock
 const mockExtractField = extractField as jest.Mock
 const mockGenerateQaReply = generateQaReply as jest.Mock
+const mockNotifyLead = notifyLead as jest.Mock
 
 function makeRequest(body: object) {
   return new NextRequest('http://localhost:3000/api/chat', {
@@ -120,6 +123,7 @@ describe('POST /api/chat', () => {
     expect(body.complete).toBe(true)
     expect(body.calendly_url).toContain('calendly.com')
     expect(body.calendly_url).toContain('marie@t.com')
+    expect(mockNotifyLead).toHaveBeenCalledWith('abc')
   })
 
   it('routes to Q&A mode when session is already complete', async () => {
