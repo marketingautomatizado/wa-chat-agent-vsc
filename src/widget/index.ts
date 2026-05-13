@@ -197,6 +197,7 @@ const API_URL = (window as any).__WAC_API_URL__ ?? ''
       await handleResponse(data)
     } catch {
       removeTyping()
+      langToggle.textContent = lang === 'fr' ? 'EN' : 'FR'
     } finally {
       setLoading(false)
     }
