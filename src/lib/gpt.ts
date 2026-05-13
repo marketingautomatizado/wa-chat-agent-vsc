@@ -2,7 +2,11 @@ import OpenAI from 'openai'
 import { readFileSync } from 'fs'
 import { join } from 'path'
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+let _openai: OpenAI | null = null
+function getOpenAI() {
+  if (!_openai) _openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+  return _openai
+}
 
 function readConfig() {
   return JSON.parse(readFileSync(join(process.cwd(), 'config/agent.json'), 'utf-8'))
@@ -17,7 +21,7 @@ export async function extractField(
   userMessage: string
 ): Promise<{ value: string; valid: boolean }> {
   const config = readConfig()
-  const completion = await openai.chat.completions.create({
+  const completion = await getOpenAI().chat.completions.create({
     model: config.model,
     temperature: 0,
     response_format: { type: 'json_object' },
@@ -46,7 +50,7 @@ export async function generateQaReply(
   history: Array<{ role: 'user' | 'assistant'; content: string }>
 ): Promise<string> {
   const config = readConfig()
-  const completion = await openai.chat.completions.create({
+  const completion = await getOpenAI().chat.completions.create({
     model: config.model,
     temperature: config.temperature,
     max_tokens: config.max_tokens,

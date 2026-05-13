@@ -16,13 +16,20 @@ export type Session = {
   notify_status: 'pending' | 'sent' | 'failed'
 }
 
-const supabase = createClient(
-  process.env.SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-)
+let _client: ReturnType<typeof createClient> | null = null
+
+function getClient() {
+  if (!_client) {
+    _client = createClient(
+      process.env.SUPABASE_URL!,
+      process.env.SUPABASE_SERVICE_ROLE_KEY!
+    )
+  }
+  return _client
+}
 
 export async function loadSession(sessionId: string): Promise<Session | null> {
-  const { data, error } = await supabase
+  const { data, error } = await getClient()
     .from('sessions')
     .select('*')
     .eq('session_id', sessionId)
@@ -36,8 +43,9 @@ export async function loadSession(sessionId: string): Promise<Session | null> {
 }
 
 export async function upsertSession(session: Session): Promise<void> {
-  const { error } = await supabase
+  const { error } = await getClient()
     .from('sessions')
-    .upsert(session, { onConflict: 'session_id' })
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    .upsert(session as any, { onConflict: 'session_id' })
   if (error) throw error
 }
