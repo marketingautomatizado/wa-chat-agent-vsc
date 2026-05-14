@@ -23,9 +23,17 @@ cd <client-slug>-chat-agent
 gh repo rename <client-slug>-chat-agent
 ```
 
-### 2. Customize 6 files (15 min)
+### 2. Run the setup script (2 min)
 
-See [CUSTOMIZE.md](CUSTOMIZE.md) for the exact find-and-replace list. Six files:
+```bash
+bash scripts/setup.sh
+```
+
+The script asks for the client's company name, domain, and brand colors, then updates all the boilerplate automatically. Afterward, hand-edit two things:
+- Service catalogue in [prompts/system-en.md](../prompts/system-en.md) and [prompts/system-fr.md](../prompts/system-fr.md)
+- Greeting's example services in [src/lib/state-machine.ts](../src/lib/state-machine.ts) (`STEPS[0]`)
+
+See [CUSTOMIZE.md](CUSTOMIZE.md) for the full find-and-replace list if you want to do it manually. Six files:
 
 | File | What changes |
 |---|---|
