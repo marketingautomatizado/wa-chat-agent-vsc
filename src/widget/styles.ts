@@ -25,14 +25,34 @@ export const CSS = `
 #wac-bubble:hover { transform: scale(1.08); }
 
 #wac-panel {
-  position: fixed; bottom: 92px; right: 24px; z-index: 9998;
-  width: 360px; max-height: 520px;
-  background: #fff; border-radius: 16px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.16);
-  display: flex; flex-direction: column;
-  overflow: hidden;
+  position: fixed !important;
+  bottom: 92px !important;
+  right: 24px !important;
+  z-index: 9998 !important;
+  width: 360px !important;
+  height: 520px !important;
+  max-height: 520px !important;
+  min-height: 400px !important;
+  background: #fff !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.16) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
-#wac-panel.wac-hidden { display: none; }
+#wac-panel.wac-hidden { display: none !important; }
+
+#wac-messages {
+  flex: 1 1 auto !important;
+  min-height: 200px !important;
+  overflow-y: auto !important;
+  padding: 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
 
 #wac-header {
   background: var(--wac-gradient); color: #fff;
@@ -44,11 +64,6 @@ export const CSS = `
   padding: 4px 10px; border-radius: 12px; cursor: pointer; font-size: 12px;
 }
 #wac-lang-toggle:hover { background: rgba(255,255,255,0.3); }
-
-#wac-messages {
-  flex: 1; overflow-y: auto; padding: 16px; display: flex;
-  flex-direction: column; gap: 10px;
-}
 
 .wac-msg {
   max-width: 82%; padding: 10px 14px; border-radius: 16px;

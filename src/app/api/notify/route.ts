@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { notifyLead } from '@/lib/notify'
 
+export async function OPTIONS() {
+  return new NextResponse(null, { status: 204 })
+}
+
 export async function POST(req: NextRequest) {
   const auth = req.headers.get('authorization')
   if (auth !== `Bearer ${process.env.WEBHOOK_SECRET}`) {

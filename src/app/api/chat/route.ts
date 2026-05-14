@@ -4,6 +4,10 @@ import { extractField, generateQaReply, generateCompletionMessage } from '@/lib/
 import { notifyLead } from '@/lib/notify'
 import { getStep, isComplete, REPROMPTS, STEPS } from '@/lib/state-machine'
 
+export async function OPTIONS() {
+  return new NextResponse(null, { status: 204 })
+}
+
 function buildCalendlyUrl(fields: Session['fields']): string {
   const base = process.env.CALENDLY_URL ?? ''
   const name = encodeURIComponent(`${fields.first_name ?? ''} ${fields.last_name ?? ''}`.trim())
