@@ -52,13 +52,13 @@ Return {"value":"","valid":false} only if:
 
 Otherwise return {"value":"<summary or verbatim message>","valid":true}. The extracted value should preserve the user's intent in 1–2 short sentences. Return JSON only.`
           : OPTIONAL_FIELDS.has(field)
-          ? `You extract ${description} from a user message. The field is OPTIONAL — the user can skip it.
+          ? `You extract ${description} from a user message. The field is OPTIONAL — the user can enter anything or skip.
 
-Return {"value":"","valid":true} when the user skips ("skip", "passer", "no", "none", "I'd rather not", "later", or any clear refusal).
+ALWAYS return {"value":"<extracted>","valid":true}. Never return valid:false.
 
-Return {"value":"<extracted>","valid":true} when the message contains a plausible ${description}.
-
-Return {"value":"","valid":false} only when the message is a question or about a different topic entirely.
+- If the message contains a plausible ${description}, set "value" to the extracted ${description}.
+- If the message is a skip phrase ("skip", "passer", "no", "none", "I'd rather not", "later"), set "value" to "".
+- For any other input (gibberish, off-topic, partial digits, etc.), set "value" to "" as well.
 
 Return JSON only.`
           : `You extract ${description} from a user message. The user is being asked for ${description} on a contact form. Their message should be a direct answer to that question.

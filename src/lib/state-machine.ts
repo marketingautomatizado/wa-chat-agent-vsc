@@ -22,10 +22,9 @@ function isEmail(val: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim())
 }
 
-function isPhone(val: string): boolean {
-  // Phone is optional — empty string is valid (user can skip)
-  if (val.trim() === '') return true
-  return val.replace(/\D/g, '').length >= 7
+function isPhone(_val: string): boolean {
+  // Phone is fully optional — any input (digits, letters, empty) passes
+  return true
 }
 
 export const STEPS: Step[] = [

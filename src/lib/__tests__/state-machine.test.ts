@@ -46,8 +46,10 @@ describe('validators', () => {
     expect(STEPS[4].validate('(514) 555-0123')).toBe(true)
   })
 
-  it('phone validator rejects 6-digit string', () => {
-    expect(STEPS[4].validate('123456')).toBe(false)
+  it('phone validator accepts anything (field is optional)', () => {
+    expect(STEPS[4].validate('123456')).toBe(true)
+    expect(STEPS[4].validate('')).toBe(true)
+    expect(STEPS[4].validate('skip')).toBe(true)
   })
 
   it('notEmpty rejects whitespace-only string', () => {
