@@ -10,14 +10,21 @@ const API_URL = (window as any).__WAC_API_URL__ ?? ''
   document.head.appendChild(style)
 
   // State
-  const sessionId: string = (() => {
-    const k = 'wac_session'
-    return localStorage.getItem(k) ?? (() => {
-      const id = crypto.randomUUID()
-      localStorage.setItem(k, id)
-      return id
-    })()
+  const SESSION_KEY = 'wac_session'
+  let sessionId: string = localStorage.getItem(SESSION_KEY) ?? (() => {
+    const id = crypto.randomUUID()
+    localStorage.setItem(SESSION_KEY, id)
+    return id
   })()
+
+  function resetSession() {
+    sessionId = crypto.randomUUID()
+    localStorage.setItem(SESSION_KEY, sessionId)
+    isComplete = false
+    calendlyShown = false
+    calendlyUrl = ''
+    history = []
+  }
 
   const detectedLang: 'en' | 'fr' = navigator.language.startsWith('fr') ? 'fr' : 'en'
   let lang = detectedLang
@@ -76,18 +83,23 @@ const API_URL = (window as any).__WAC_API_URL__ ?? ''
     document.getElementById('wac-typing')?.remove()
   }
 
-  function showCalendlyCard() {
-    if (calendlyShown || !calendlyUrl) return
-    calendlyShown = true
+  function renderCalendlyCard() {
+    if (!calendlyUrl) return
     const card = document.createElement('div')
     card.className = 'wac-calendly-card'
     const label = lang === 'fr'
-      ? 'Réservez un appel gratuit de 25 minutes — vos informations sont déjà remplies.'
-      : 'Book a free 25-min call — your info is pre-filled.'
+      ? 'Réservez une consultation gratuite de 25 minutes.'
+      : 'Book a Free 25-min Consultation.'
     const btnLabel = lang === 'fr' ? 'Planifier maintenant →' : 'Schedule Now →'
     card.innerHTML = `<p>${label}</p><a href="${calendlyUrl}" target="_blank" rel="noopener">${btnLabel}</a>`
     messages.appendChild(card)
     messages.scrollTop = messages.scrollHeight
+  }
+
+  function showCalendlyCard() {
+    if (calendlyShown) return
+    calendlyShown = true
+    renderCalendlyCard()
   }
 
   function setLoading(val: boolean) {
@@ -108,13 +120,17 @@ const API_URL = (window as any).__WAC_API_URL__ ?? ''
 
   async function handleResponse(data: any) {
     removeTyping()
-    appendMessage(data.reply, 'bot')
-    history.push({ role: 'assistant', content: data.reply })
+    if (data.complete) calendlyUrl = data.calendly_url ?? calendlyUrl
+    const wantsBookingCard = typeof data.reply === 'string' && data.reply.includes('[BOOK_CALL]')
+    const cleanedReply = wantsBookingCard ? data.reply.replace(/\[BOOK_CALL\]/g, '').trim() : data.reply
+    if (cleanedReply) appendMessage(cleanedReply, 'bot')
+    history.push({ role: 'assistant', content: cleanedReply })
     if (data.lang) lang = data.lang
     if (data.complete && !isComplete) {
       isComplete = true
-      calendlyUrl = data.calendly_url ?? ''
       showCalendlyCard()
+    } else if (wantsBookingCard) {
+      renderCalendlyCard()
     }
   }
 
@@ -150,13 +166,13 @@ const API_URL = (window as any).__WAC_API_URL__ ?? ''
       setLoading(true)
       showTyping()
       try {
-        const data = await callApi({ action: 'init' })
-        await handleResponse(data)
-        // If resuming a complete session, show calendly card immediately
-        if (data.complete && data.calendly_url) {
-          calendlyUrl = data.calendly_url
-          showCalendlyCard()
+        let data = await callApi({ action: 'init' })
+        // Returning visitor with completed session — force a fresh form
+        if (data.complete) {
+          resetSession()
+          data = await callApi({ action: 'init' })
         }
+        await handleResponse(data)
       } catch {
         removeTyping()
       } finally {

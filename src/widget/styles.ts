@@ -1,14 +1,24 @@
 export const CSS = `
-:root { --wac-primary: #0057FF; }
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
 
-#wac-root * { box-sizing: border-box; font-family: inherit; }
+:root {
+  --wac-primary: #902ef2;
+  --wac-secondary: #c930dd;
+  --wac-gradient: linear-gradient(135deg, #902ef2 0%, #c930dd 100%);
+}
+
+#wac-root,
+#wac-root * {
+  box-sizing: border-box;
+  font-family: 'Nunito', 'Open Sans', system-ui, -apple-system, sans-serif;
+}
 
 #wac-bubble {
   position: fixed; bottom: 24px; right: 24px; z-index: 9999;
   width: 56px; height: 56px; border-radius: 50%;
-  background: var(--wac-primary); color: #fff;
+  background: var(--wac-gradient); color: #fff;
   border: none; cursor: pointer; font-size: 24px;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  box-shadow: 0 4px 16px rgba(144, 46, 242, 0.35);
   display: flex; align-items: center; justify-content: center;
   transition: transform 0.15s;
 }
@@ -25,7 +35,7 @@ export const CSS = `
 #wac-panel.wac-hidden { display: none; }
 
 #wac-header {
-  background: var(--wac-primary); color: #fff;
+  background: var(--wac-gradient); color: #fff;
   padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
 }
 #wac-header h3 { margin: 0; font-size: 15px; font-weight: 600; }
@@ -45,7 +55,7 @@ export const CSS = `
   font-size: 14px; line-height: 1.45; word-break: break-word;
 }
 .wac-msg-bot { background: #f0f0f0; color: #111; align-self: flex-start; border-bottom-left-radius: 4px; }
-.wac-msg-user { background: var(--wac-primary); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+.wac-msg-user { background: var(--wac-gradient); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
 
 .wac-typing { display: flex; gap: 4px; align-items: center; padding: 10px 14px; }
 .wac-typing span {
@@ -57,12 +67,12 @@ export const CSS = `
 @keyframes wac-bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
 
 .wac-calendly-card {
-  background: #f0f6ff; border: 1px solid #c8d9f5; border-radius: 12px;
+  background: #faf3ff; border: 1px solid #e6cdf5; border-radius: 12px;
   padding: 14px; margin: 4px 0;
 }
 .wac-calendly-card p { margin: 0 0 10px; font-size: 13px; color: #444; }
 .wac-calendly-card a {
-  display: inline-block; background: var(--wac-primary); color: #fff;
+  display: inline-block; background: var(--wac-gradient); color: #fff;
   padding: 8px 18px; border-radius: 8px; text-decoration: none;
   font-size: 13px; font-weight: 600;
 }
@@ -75,7 +85,7 @@ export const CSS = `
 }
 #wac-input:focus { border-color: var(--wac-primary); }
 #wac-send {
-  background: var(--wac-primary); color: #fff; border: none;
+  background: var(--wac-gradient); color: #fff; border: none;
   border-radius: 50%; width: 38px; height: 38px; cursor: pointer;
   font-size: 16px; display: flex; align-items: center; justify-content: center;
 }

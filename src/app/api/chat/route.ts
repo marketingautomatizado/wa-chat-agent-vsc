@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse, after } from 'next/server'
 import { loadSession, upsertSession, Session } from '@/lib/supabase'
-import { extractField, generateQaReply } from '@/lib/gpt'
+import { extractField, generateQaReply, generateCompletionMessage } from '@/lib/gpt'
 import { notifyLead } from '@/lib/notify'
 import { getStep, isComplete, REPROMPTS, STEPS } from '@/lib/state-machine'
 
@@ -114,13 +114,14 @@ export async function POST(req: NextRequest) {
 
   // Q&A mode: session already complete
   if (isComplete(session.step)) {
-    const reply = await generateQaReply(session.lang, message, history ?? [])
+    const calendlyUrl = buildCalendlyUrl(session.fields)
+    const reply = await generateQaReply(session.lang, message, history ?? [], calendlyUrl)
     return NextResponse.json({
       reply,
       step_id: 'complete',
       lang: session.lang,
       complete: true,
-      calendly_url: buildCalendlyUrl(session.fields),
+      calendly_url: calendlyUrl,
     })
   }
 
@@ -148,11 +149,21 @@ export async function POST(req: NextRequest) {
   if (isComplete(session.step) && session.notify_status === 'pending') {
     const sessionId = session_id
     after(async () => {
-      await notifyLead(sessionId).catch(() => {})
+      await notifyLead(sessionId).catch((err) => {
+        console.error('[notifyLead] failed:', err)
+      })
     })
     const completeStep = getStep(session.step)
+    const reasonText = session.fields.reason ?? ''
+    let reply = completeStep.prompt[session.lang]
+    try {
+      const dynamic = await generateCompletionMessage(session.lang, reasonText)
+      if (dynamic.trim()) reply = dynamic
+    } catch (err) {
+      console.error('[generateCompletionMessage] fallback to static:', err)
+    }
     return NextResponse.json({
-      reply: completeStep.prompt[session.lang],
+      reply,
       step_id: 'complete',
       lang: session.lang,
       complete: true,

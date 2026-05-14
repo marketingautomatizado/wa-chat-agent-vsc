@@ -23,6 +23,8 @@ function isEmail(val: string): boolean {
 }
 
 function isPhone(val: string): boolean {
+  // Phone is optional — empty string is valid (user can skip)
+  if (val.trim() === '') return true
   return val.replace(/\D/g, '').length >= 7
 }
 
@@ -73,8 +75,8 @@ export const STEPS: Step[] = [
     extract: true,
     validate: isPhone,
     prompt: {
-      en: "And your phone number?",
-      fr: "Et votre numéro de téléphone ?",
+      en: "And your phone number? (optional)",
+      fr: "Et votre numéro de téléphone ? (optionnel)",
     },
   },
   {

@@ -16,6 +16,7 @@ jest.mock('@/lib/supabase', () => ({
 jest.mock('@/lib/gpt', () => ({
   extractField: jest.fn(),
   generateQaReply: jest.fn(),
+  generateCompletionMessage: jest.fn().mockResolvedValue('Thanks! Do you need help with something else, or do you prefer to book a free 25-min call below?'),
 }))
 
 jest.mock('@/lib/notify', () => ({
