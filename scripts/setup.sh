@@ -65,6 +65,22 @@ perl -i -pe "s/workflowautomation\\.ca/$DO/g" \
 perl -i -pe "s/#902ef2/$PR/gi" src/widget/styles.ts
 perl -i -pe "s/#c930dd/$SE/gi" src/widget/styles.ts
 
+# 4) Configure git author identity (Vercel rejects deploys from invalid email authors)
+if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
+  GH_USER=$(gh api user --jq '.login' 2>/dev/null || true)
+  GH_ID=$(gh api user --jq '.id' 2>/dev/null || true)
+  if [ -n "$GH_USER" ] && [ -n "$GH_ID" ]; then
+    GH_EMAIL="${GH_ID}+${GH_USER}@users.noreply.github.com"
+    echo ""
+    read -p "Set local git author to '$GH_USER <$GH_EMAIL>'? (y/n): " SET_GIT
+    if [ "$SET_GIT" = "y" ] || [ "$SET_GIT" = "Y" ]; then
+      git config user.name "$GH_USER"
+      git config user.email "$GH_EMAIL"
+      echo "Git author configured."
+    fi
+  fi
+fi
+
 echo ""
 echo "Done. Files updated:"
 echo "  - src/widget/index.ts"

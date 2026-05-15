@@ -29,7 +29,19 @@ gh repo rename <client-slug>-chat-agent
 bash scripts/setup.sh
 ```
 
-The script asks for the client's company name, domain, and brand colors, then updates all the boilerplate automatically. Afterward, hand-edit two things:
+The script asks for the client's company name, domain, and brand colors, then updates all the boilerplate automatically. It also offers to configure your local git author identity to the active `gh` CLI user's GitHub noreply email — **say yes**.
+
+> **Why the git author matters:** Vercel rejects deploys when a commit's author email isn't tied to a GitHub account on the Vercel team. macOS's default git author (`username@hostname.local`) is invalid. If you skip this step, the very first `git push` after deploy will fail with "not a member of the team."
+
+If for any reason the script can't set it, run this manually before pushing:
+```bash
+GH_ID=$(gh api user --jq '.id')
+GH_USER=$(gh api user --jq '.login')
+git config user.email "${GH_ID}+${GH_USER}@users.noreply.github.com"
+git config user.name "$GH_USER"
+```
+
+Afterward, hand-edit two things:
 - Service catalogue in [prompts/system-en.md](../prompts/system-en.md) and [prompts/system-fr.md](../prompts/system-fr.md)
 - Greeting's example services in [src/lib/state-machine.ts](../src/lib/state-machine.ts) (`STEPS[0]`)
 
