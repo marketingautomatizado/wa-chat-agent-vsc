@@ -17,7 +17,7 @@ Use this guide to spin up a new chat agent for a different client in ~1 hour. Th
 ### 1. Fork & rename (2 min)
 
 ```bash
-gh repo fork xansibar/wa-chat-agent-vsc --clone --remote
+gh repo fork marketingautomatizado/wa-chat-agent-vsc --clone --remote
 mv wa-chat-agent-vsc <client-slug>-chat-agent
 cd <client-slug>-chat-agent
 gh repo rename <client-slug>-chat-agent
@@ -143,7 +143,7 @@ Before pointing the WordPress embed at production, run the smoke tests in [docs/
 The fork is independent — bug fixes in the upstream `wa-chat-agent-vsc` repo don't auto-merge. If you want to pull upstream improvements:
 
 ```bash
-git remote add upstream https://github.com/xansibar/wa-chat-agent-vsc.git
+git remote add upstream https://github.com/marketingautomatizado/wa-chat-agent-vsc.git
 git fetch upstream
 git merge upstream/main
 ```
