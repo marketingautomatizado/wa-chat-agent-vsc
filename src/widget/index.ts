@@ -107,7 +107,11 @@ const API_URL = (window as any).__WAC_API_URL__ ?? ''
     isLoading = val
     sendBtn.disabled = val
     input.disabled = val
-    if (!val && isOpen) input.focus()
+    if (!val && isOpen) {
+      // Defer to next tick so Chrome/Firefox/Edge actually accept the focus
+      // after toggling disabled state in the same synchronous block.
+      setTimeout(() => input.focus(), 0)
+    }
   }
 
   async function callApi(body: object): Promise<any> {
