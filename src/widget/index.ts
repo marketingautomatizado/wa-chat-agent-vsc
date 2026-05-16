@@ -34,6 +34,7 @@ const API_URL = (window as any).__WAC_API_URL__ ?? ''
   let calendlyShown = false
   let history: Array<{ role: 'user' | 'assistant'; content: string }> = []
   let isLoading = false
+  let currentStepId: string | null = null
 
   // Build DOM
   const root = document.createElement('div')
@@ -106,6 +107,7 @@ const API_URL = (window as any).__WAC_API_URL__ ?? ''
     isLoading = val
     sendBtn.disabled = val
     input.disabled = val
+    if (!val && isOpen) input.focus()
   }
 
   async function callApi(body: object): Promise<any> {
@@ -120,6 +122,7 @@ const API_URL = (window as any).__WAC_API_URL__ ?? ''
 
   async function handleResponse(data: any) {
     removeTyping()
+    if (data.step_id) currentStepId = data.step_id
     if (data.complete) calendlyUrl = data.calendly_url ?? calendlyUrl
     const wantsBookingCard = typeof data.reply === 'string' && data.reply.includes('[BOOK_CALL]')
     const cleanedReply = wantsBookingCard ? data.reply.replace(/\[BOOK_CALL\]/g, '').trim() : data.reply
@@ -191,12 +194,19 @@ const API_URL = (window as any).__WAC_API_URL__ ?? ''
   // Event listeners
   bubble.addEventListener('click', () => (isOpen ? closePanel() : openPanel()))
 
-  sendBtn.addEventListener('click', () => sendMessage(input.value))
+  function effectiveText(raw: string): string {
+    if (raw.trim()) return raw
+    // Empty input is only valid on optional steps (currently just 'phone')
+    if (currentStepId === 'phone') return 'skip'
+    return ''
+  }
+
+  sendBtn.addEventListener('click', () => sendMessage(effectiveText(input.value)))
 
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault()
-      sendMessage(input.value)
+      sendMessage(effectiveText(input.value))
     }
   })
 
