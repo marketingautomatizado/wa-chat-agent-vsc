@@ -105,18 +105,15 @@ const API_URL = (window as any).__WAC_API_URL__ ?? ''
 
   function focusInput() {
     if (!isOpen) return
-    // Refocus at multiple delays — WordPress themes and accessibility plugins
-    // sometimes steal focus right after we set it. Re-grabbing 3 times defeats most.
     try { input.focus({ preventScroll: true }) } catch { input.focus() }
-    requestAnimationFrame(() => input.focus({ preventScroll: true }))
-    setTimeout(() => input.focus({ preventScroll: true }), 100)
-    setTimeout(() => input.focus({ preventScroll: true }), 300)
   }
 
   function setLoading(val: boolean) {
     isLoading = val
     sendBtn.disabled = val
-    input.disabled = val
+    // Do NOT disable the input — disabling a focused element causes the browser
+    // to blur it, and that's the focus-loss we were chasing. Keep input editable;
+    // we guard against double-submit via the isLoading flag in the Enter handler.
     if (!val) focusInput()
   }
 
