@@ -217,6 +217,21 @@ const API_URL = (window as any).__WAC_API_URL__ ?? ''
     }
   })
 
+  // Defense against WordPress scripts that programmatically blur the input.
+  // Only reclaim focus when the blur target is null/body (script-driven), not
+  // when the user clicked something else (relatedTarget is a real element).
+  input.addEventListener('focusout', (e) => {
+    if (!isOpen || isLoading) return
+    const target = e.relatedTarget as HTMLElement | null
+    const programmatic = target === null || target === document.body
+    if (!programmatic) return
+    requestAnimationFrame(() => {
+      if (isOpen && !isLoading && document.activeElement !== input) {
+        try { input.focus({ preventScroll: true }) } catch { input.focus() }
+      }
+    })
+  })
+
   langToggle.addEventListener('click', async () => {
     const newLang = lang === 'en' ? 'fr' : 'en'
     langToggle.textContent = lang // will show old lang as "switch back" option
