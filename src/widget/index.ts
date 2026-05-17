@@ -217,16 +217,27 @@ const API_URL = (window as any).__WAC_API_URL__ ?? ''
     }
   })
 
-  // Defense against WordPress scripts that programmatically blur the input.
-  // Only reclaim focus when the blur target is null/body (script-driven), not
-  // when the user clicked something else (relatedTarget is a real element).
+  // Defense against WordPress scripts (e.g., SiteGround Optimizer) that
+  // disable our input as a form-throttle measure. Reactively re-enable
+  // and reclaim focus the instant the attribute changes.
+  const disabledGuard = new MutationObserver(() => {
+    if (input.disabled) {
+      input.disabled = false
+      if (isOpen) {
+        try { input.focus({ preventScroll: true }) } catch { input.focus() }
+      }
+    }
+  })
+  disabledGuard.observe(input, { attributes: true, attributeFilter: ['disabled'] })
+
+  // Backup: also reclaim focus on programmatic blur (relatedTarget null/body)
   input.addEventListener('focusout', (e) => {
-    if (!isOpen || isLoading) return
+    if (!isOpen) return
     const target = e.relatedTarget as HTMLElement | null
     const programmatic = target === null || target === document.body
     if (!programmatic) return
     requestAnimationFrame(() => {
-      if (isOpen && !isLoading && document.activeElement !== input) {
+      if (isOpen && document.activeElement !== input) {
         try { input.focus({ preventScroll: true }) } catch { input.focus() }
       }
     })
