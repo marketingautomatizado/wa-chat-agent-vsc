@@ -103,15 +103,21 @@ const API_URL = (window as any).__WAC_API_URL__ ?? ''
     renderCalendlyCard()
   }
 
+  function focusInput() {
+    if (!isOpen) return
+    // Refocus at multiple delays — WordPress themes and accessibility plugins
+    // sometimes steal focus right after we set it. Re-grabbing 3 times defeats most.
+    try { input.focus({ preventScroll: true }) } catch { input.focus() }
+    requestAnimationFrame(() => input.focus({ preventScroll: true }))
+    setTimeout(() => input.focus({ preventScroll: true }), 100)
+    setTimeout(() => input.focus({ preventScroll: true }), 300)
+  }
+
   function setLoading(val: boolean) {
     isLoading = val
     sendBtn.disabled = val
     input.disabled = val
-    if (!val && isOpen) {
-      // Defer to next tick so Chrome/Firefox/Edge actually accept the focus
-      // after toggling disabled state in the same synchronous block.
-      setTimeout(() => input.focus(), 0)
-    }
+    if (!val) focusInput()
   }
 
   async function callApi(body: object): Promise<any> {
