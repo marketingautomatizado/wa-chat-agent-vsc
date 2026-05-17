@@ -108,10 +108,16 @@ Vercel → Settings → Domains → add `chat.<clientdomain>.com`. Update the em
 
 ```html
 <script>window.__WAC_API_URL__ = 'https://<vercel-url-or-custom-domain>';</script>
-<script src="https://<vercel-url-or-custom-domain>/widget.js" defer></script>
+<script src="https://<vercel-url-or-custom-domain>/widget.js" defer data-no-optimize="1" data-cfasync="false"></script>
 ```
 
 Paste into the site's `<head>` (via theme editor, header scripts plugin, or directly).
+
+**Why the extra attributes:**
+- `data-no-optimize="1"` — tells SiteGround Optimizer (and similar WP optimizers) NOT to bundle our widget.js with other site scripts. Without this, widget updates get blocked behind the optimizer's cache for hours.
+- `data-cfasync="false"` — tells Cloudflare Rocket Loader to skip this script (Rocket Loader can break the widget's IIFE init timing).
+
+If you later update the widget and visitors don't see the change, **purge the WordPress optimizer cache** (e.g., SG Optimizer → Purge SG Cache in the WP admin bar) — even with the attributes, the optimizer may have a stale snapshot from before the snippet was updated.
 
 ## Pre-launch testing
 
