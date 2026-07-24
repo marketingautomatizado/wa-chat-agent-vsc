@@ -17,7 +17,7 @@ function readSystemPrompt(lang: 'en' | 'fr'): string {
 }
 
 const FIELD_DESCRIPTIONS: Record<string, string> = {
-  first_name: "the person's first name (given name)",
+  first_name: "the person's name — could be just a first name, or their full name (first + last) if they gave it that way. Return exactly what they provided, including a surname if present.",
   last_name: "the person's last name (family name / surname)",
   email: "an email address",
   phone: "a phone number",
