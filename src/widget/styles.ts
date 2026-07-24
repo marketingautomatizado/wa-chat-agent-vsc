@@ -58,7 +58,9 @@ export const CSS = `
   background: var(--wac-gradient); color: #fff;
   padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
 }
-#wac-header h3 { margin: 0; font-size: 15px; font-weight: 600; }
+#wac-header h3 { margin: 0; font-size: 15px; font-weight: 600; color: #fff !important; }
+#wac-brand { display: flex; align-items: center; gap: 10px; }
+#wac-logo { width: 34px; height: 34px; border-radius: 50%; object-fit: contain; background: #fff; padding: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
 #wac-lang-toggle {
   background: rgba(255,255,255,0.2); border: none; color: #fff;
   padding: 4px 10px; border-radius: 12px; cursor: pointer; font-size: 12px;

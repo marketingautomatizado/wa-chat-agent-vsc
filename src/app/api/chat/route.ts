@@ -141,9 +141,26 @@ export async function POST(req: NextRequest) {
         complete: false,
       })
     }
-    // Valid: save and advance
-    session.fields = { ...session.fields, [currentStep.field]: extracted.value }
-    session.step += 1
+    // Valid: save and advance.
+    // If the visitor gave a full name (2+ words) at the first_name step,
+    // split it into first + last and skip the dedicated last_name step.
+    if (currentStep.id === 'first_name') {
+      const parts = extracted.value.trim().split(/\s+/)
+      if (parts.length >= 2) {
+        session.fields = {
+          ...session.fields,
+          first_name: parts[0],
+          last_name: parts.slice(1).join(' '),
+        }
+        session.step += 2 // skip the last_name step
+      } else {
+        session.fields = { ...session.fields, first_name: extracted.value }
+        session.step += 1
+      }
+    } else {
+      session.fields = { ...session.fields, [currentStep.field]: extracted.value }
+      session.step += 1
+    }
   } else {
     session.step += 1
   }

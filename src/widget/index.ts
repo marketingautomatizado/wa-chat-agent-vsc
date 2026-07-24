@@ -43,7 +43,10 @@ const API_URL = (window as any).__WAC_API_URL__ ?? ''
     <button id="wac-bubble" aria-label="Open chat">💬</button>
     <div id="wac-panel" class="wac-hidden">
       <div id="wac-header">
-        <h3>Workflow Automation Canada</h3>
+        <div id="wac-brand">
+          <img id="wac-logo" src="${API_URL}/logo.png" alt="" />
+          <h3>Workflow Automation Canada</h3>
+        </div>
         <button id="wac-lang-toggle">${lang === 'fr' ? 'EN' : 'FR'}</button>
       </div>
       <div id="wac-messages"></div>
