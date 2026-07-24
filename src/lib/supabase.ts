@@ -49,3 +49,13 @@ export async function upsertSession(session: Session): Promise<void> {
     .upsert(session as any, { onConflict: 'session_id' })
   if (error) throw error
 }
+
+// Lightweight HEAD read used by the daily keep-alive cron to register activity
+// so the free-tier Supabase project never auto-pauses after 7 idle days.
+export async function pingDb(): Promise<void> {
+  const { error } = await getClient()
+    .from('sessions')
+    .select('session_id', { head: true, count: 'exact' })
+    .limit(1)
+  if (error) throw error
+}
