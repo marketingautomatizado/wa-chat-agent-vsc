@@ -168,7 +168,7 @@ Returns: { ok: boolean }
 
 **Google Sheet columns:** `Timestamp | First Name | Last Name | Email | Phone | Reason | Lang`
 
-**Email:** To `workflowautomationcanada@gmail.com`
+**Email:** To `your-inbox@gmail.com`
 - Subject: `New lead: [First Last] — [Reason snippet]`
 - Body: all 5 fields, plain text + HTML
 
@@ -219,7 +219,7 @@ create trigger set_updated_at
 OPENAI_API_KEY
 SUPABASE_URL
 SUPABASE_SERVICE_ROLE_KEY
-GMAIL_USER                    # workflowautomationcanada@gmail.com
+GMAIL_USER                    # your-inbox@gmail.com
 GMAIL_APP_PASSWORD            # 16-char Google App Password
 GOOGLE_SHEET_ID               # extracted from Sheet URL
 GOOGLE_SERVICE_ACCOUNT_JSON   # stringified service account key JSON
@@ -234,7 +234,7 @@ WEBHOOK_SECRET                # secures /api/notify against external calls
 4. Add `GOOGLE_SHEET_ID` and `GOOGLE_SERVICE_ACCOUNT_JSON` to Vercel env vars
 
 **Gmail one-time setup:**
-1. Enable 2FA on workflowautomationcanada@gmail.com
+1. Enable 2FA on your-inbox@gmail.com
 2. Generate a 16-char App Password (Google Account → Security → App Passwords)
 3. Add to `GMAIL_APP_PASSWORD` env var
 

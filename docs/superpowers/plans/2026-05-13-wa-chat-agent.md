@@ -105,7 +105,7 @@ Open `package.json` and replace the `"scripts"` block with:
 OPENAI_API_KEY=sk-...
 SUPABASE_URL=https://xxxx.supabase.co
 SUPABASE_SERVICE_ROLE_KEY=eyJ...
-GMAIL_USER=workflowautomationcanada@gmail.com
+GMAIL_USER=your-inbox@gmail.com
 GMAIL_APP_PASSWORD=xxxx-xxxx-xxxx-xxxx
 GOOGLE_SHEET_ID=1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms
 GOOGLE_SERVICE_ACCOUNT_JSON={"type":"service_account",...}
@@ -1752,7 +1752,7 @@ Expected: all tests pass across `state-machine`, `supabase`, `gpt`, `notify`, `a
 Fill in all variables from `.env.local.example` with real values:
 - `OPENAI_API_KEY` — OpenAI dashboard
 - `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` — Supabase project settings
-- `GMAIL_USER=workflowautomationcanada@gmail.com`
+- `GMAIL_USER=your-inbox@gmail.com`
 - `GMAIL_APP_PASSWORD` — Gmail → Security → 2-Step Verification → App Passwords → create one named "WA Agent"
 - `GOOGLE_SHEET_ID` — create a Sheet with headers `Timestamp | First Name | Last Name | Email | Phone | Reason | Lang`, share with service account email (Editor), copy ID from URL
 - `GOOGLE_SERVICE_ACCOUNT_JSON` — GCP → IAM → Service Accounts → create → download JSON → paste as single-line string
@@ -1798,7 +1798,7 @@ Open `http://localhost:3000` in browser. Open browser console (Network tab).
 5. Complete all 5 fields with test data
 6. After submitting reason → "Thanks!" message + Calendly card should appear
 7. Check your Google Sheet — new row should be present
-8. Check `workflowautomationcanada@gmail.com` — notification email should arrive
+8. Check `your-inbox@gmail.com` — notification email should arrive
 9. Test language switch: click `FR` button mid-conversation — prompt should re-render in French
 
 - [ ] **Step 6: Smoke test — resume**
